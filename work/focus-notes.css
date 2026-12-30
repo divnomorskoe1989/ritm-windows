@@ -1,0 +1,44 @@
+#focusNotes{padding:22px 24px 32px;scrollbar-width:thin;overflow-wrap:anywhere;overscroll-behavior:contain}
+#fnEmpty{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:75%;gap:12px;text-align:center}
+#fnEmpty>svg{width:36px;height:36px;stroke-width:1.35;color:#90aaa6}
+#fnPick{color:var(--accent);background:var(--tint)}
+#fnPick:hover{background:#d6eee7}
+#focusNotes .fnHeading{display:flex;align-items:flex-start;gap:12px;margin-bottom:26px}
+#fnTitle{min-width:0;font-size:20px;letter-spacing:-.4px;line-height:1.35;white-space:pre-wrap}
+#focusNotes input[type=checkbox]{flex:none;cursor:pointer;accent-color:var(--accent)}
+#focusNotes #fnDone{width:18px;height:18px;margin-top:5px}
+#fnLabel,.noteSurface .fnGroup strong{font-size:14px;font-weight:600;color:#253b3e}
+.noteSurface{min-width:0;--note-min:164px}
+#fnEditor{--note-min:clamp(110px,20vh,230px);margin-top:9px}
+.noteBox{border:1px solid #dfe7e5;background:white;border-radius:10px;overflow:hidden}
+.noteBox:focus-within{border-color:var(--accent);box-shadow:0 0 0 2px #00786712}
+.noteBar{display:flex;gap:2px;padding:4px 6px;background:#f7faf9;border-bottom:1px solid var(--line)}
+.noteBar button{width:29px;height:29px;min-height:0;padding:0;color:#52666b;border-radius:6px}
+.noteBar button[data-format=preview]{margin-left:auto}
+.noteBar button[data-format=bullet]{margin-left:7px}
+.noteBar button:is(:hover,[aria-pressed=true]){color:var(--accent);background:#e2f2ed}
+.noteBar svg{width:17px;height:17px}
+.noteBar [data-format=bold] svg{stroke-width:2.7}
+.noteSurface .noteBox>textarea,.notePreview{display:block;min-height:var(--note-min);max-height:max(40vh,var(--note-min));line-height:1.6;padding:10px 12px;border:0;outline:none;border-radius:0;resize:vertical;scrollbar-width:thin;field-sizing:content}
+.notePreview{overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;cursor:text}
+.notePreview>div{min-height:1.6em}
+.notePreview strong{font-size:inherit;font-weight:700}
+.notePreview ul,.notePreview ol{margin:0;padding-left:23px}
+.notePreview li::marker{color:var(--accent)}
+.noteSurface .fnGroup{display:flex;align-items:center;justify-content:space-between;margin:22px 0 6px}
+#noteEditor:not(.adding):not(.hasItems) :is(.fnGroup,.fnNew){display:none}
+#noteEditor .fnGroup{margin-top:15px}
+#fnCount,#neCount{font-size:12px;color:var(--muted)}
+.noteSurface .noteLine,.noteSurface .fnNew{display:flex;gap:10px;align-items:flex-start;padding:4px 0;border-bottom:1px solid var(--line)}
+.noteSurface .noteLine input{margin-top:9px;flex:none;cursor:pointer}
+.noteSurface .noteLine textarea,.noteSurface .fnNew input{flex:1;min-width:0;border:0;border-radius:5px;background:transparent;line-height:21px;padding:6px 3px;min-height:33px;resize:none;field-sizing:content}
+.noteSurface .noteLine textarea:focus,.noteSurface .fnNew input:focus{outline:none;background:#f4f8f7}
+#fnDone:checked+#fnTitle,.noteSurface .noteLine input:checked+textarea:not(:focus){text-decoration:line-through;color:var(--muted)}
+.noteSurface .noteLine button{opacity:0;color:var(--muted);width:28px}
+.noteSurface .noteLine:hover button,.noteSurface .noteLine:focus-within button{opacity:1}
+.noteSurface .noteLine button:hover{color:#b02830;background:#fff2f0}
+.noteSurface .noteLine button svg{width:16px;height:16px}
+.noteSurface .fnNew{border:0;margin-top:2px}
+#fnPlus,#nePlus{width:26px;margin:0 -5px;flex-shrink:0;padding:0;color:var(--accent)}
+.noteSurface ::placeholder{color:#76888b}
+@media(hover:none){.noteSurface .noteLine button{opacity:1}}

@@ -1,0 +1,53 @@
+#cats .pairHeading{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:12px;font-weight:600;margin:12px 6px 5px}
+#cats .pairHeading svg,.paired svg{width:16px;height:16px;flex:none}
+#cats .paired{display:flex;color:var(--accent);margin-left:auto}
+#cats .category button:first-child{min-width:0}
+#cats .category button.more{flex:none}
+#cats .category[data-cat^=google] .more{opacity:.8;color:var(--muted)}
+#cats .category[data-cat^=google]:hover .more{opacity:1;color:var(--accent)}
+#cats .category[data-cat^=google]:hover small{display:block}
+#google .gChoiceRow{gap:3px}
+#google .gChoiceRow label{flex:1;min-width:0}
+#google .gChoiceRow .icon{min-height:30px;width:30px;flex:none}
+#google #gManageBox{margin-top:13px;border-radius:10px;padding:12px;background:#eff8f6}
+#google #gManageInfo{margin:0}
+#gManage,#pairTransfer,#pairEdit,.accessView button{font-size:13px;color:var(--accent);min-height:30px;justify-content:flex-start;padding:3px 4px;gap:6px}
+#gManage{margin-top:6px}
+#pairing{border-top:1px solid var(--line);padding-top:13px;display:grid;gap:9px;min-width:0}
+#pairing .inline{color:inherit;line-height:1.4}
+#pairTools,#pairTransfer{justify-self:start}
+#pairInfo,#syncHelp,.pairMapHint{color:var(--muted);font-size:12px;line-height:1.45}
+#pairAccess:empty{display:none}
+#pairAuto,#syncOne{flex:none}
+#syncLine{padding:10px;border-radius:8px;background:#eff8f6;overflow-wrap:anywhere}
+#syncLine label{color:var(--accent);font-weight:500;line-height:1.4}
+#syncHelp{display:block;margin-top:5px}
+#transfer{width:min(510px,95vw)}
+#transferInfo{display:block;margin-top:16px;overflow-wrap:anywhere}
+#transfer fieldset{margin:13px 0 0;padding:0;border:0;min-width:0}
+#transferRows{border-top:1px solid var(--line);margin-top:10px;overflow:auto;max-height:34vh;scrollbar-width:thin;padding:5px 0}
+#transferRows .sendTask{display:flex;align-items:center;flex-direction:row;gap:10px;cursor:pointer;padding:9px 5px;color:inherit;border-radius:7px;overflow-wrap:anywhere}
+.sendTask input{flex:none}
+.sendTask span{display:grid;gap:3px;min-width:0}
+.sendTask small{color:var(--muted);font-size:12px}
+.sendTask.sendError small{color:#ac4c19}
+.sendTask:hover{background:var(--hover)}
+#transferReport{color:var(--accent)}
+.accessView{font-size:13px;background:#f5f8f8;border-radius:9px;padding:10px 12px;overflow-wrap:anywhere}
+#gcAccess{margin-bottom:16px}
+.accessView summary{cursor:pointer;color:var(--muted);font-weight:600}
+.accessView[data-access=private] summary{color:var(--accent)}
+.accessView[data-access=shared] summary{color:#315b95}
+.accessView[data-access=public] summary{color:#994b14}
+.accessView>div{max-height:190px;overflow:auto;scrollbar-width:thin}
+.accessView>div>div{display:flex;align-items:baseline;gap:6px;justify-content:space-between;padding:6px 0;border-top:1px solid var(--line)}
+.accessView small{color:var(--muted);font-size:12px;text-align:right;flex-shrink:0;max-width:45%}
+.accessView p{font-size:12px;margin:6px 0 9px}
+#gAccessAll{color:var(--accent);font-weight:600;min-height:32px;padding:3px 0}
+#gAudit{width:min(545px,95vw)}
+#gAudit h2{font-size:18px}
+#gAudit p,#gAuditStatus{font-size:13px;color:var(--muted);line-height:1.45}
+#gAuditRows{max-height:58vh;overflow:auto;scrollbar-width:thin;margin:15px 0;display:grid;gap:6px;grid-template-columns:minmax(0,1fr)}
+#gAuditRows>div:empty{display:none}
+#gAuditRows summary{line-height:1.5}
+#gAuditRows .accessView[open] summary{margin-bottom:6px}

@@ -1,0 +1,32 @@
+#edit:not(.meetingEditor){width:min(888px,96vw);padding:21px 24px;overflow:hidden}
+#edit:not(.meetingEditor) #taskform{max-height:calc(94vh - 42px)}
+#edit:not(.meetingEditor) #taskform>:not(.cardGrid){flex:none}
+.cardGrid{display:grid;grid-template-columns:minmax(0,1fr) 302px;gap:23px;overflow:auto;scrollbar-width:thin;margin:0 -8px;padding:2px 8px;overscroll-behavior:contain}
+.cardContent,.cardMeta{min-width:0;display:flex;flex-direction:column;gap:15px}
+.cardMeta{border-left:1px solid var(--line);padding-left:22px;gap:13px}
+.cardMeta .editorBasics{gap:12px}
+.cardMeta label{min-width:0}
+.cardMeta .pairs{gap:9px}
+.cardMeta .pairs input{padding:7px 5px;font-size:13px}
+.taskNameBar #name{min-width:0;flex:1}
+#edit:not(.meetingEditor) #name{font-size:21px;letter-spacing:-.3px;border:0;padding:6px 4px}
+#edit:not(.meetingEditor) #name:focus{outline:none}
+#addTaskItem,#addComment{background:var(--tint);color:var(--accent);flex:none}
+#addTaskItem:hover,#addComment:enabled:hover{background:#d6eee7}
+#addComment:disabled{background:transparent;color:var(--muted);cursor:default}
+#noteEditor{--note-min:clamp(166px,24vh,320px)}
+#comments{margin-top:auto}
+#comments article{font-size:14px;line-height:1.55;border-top:1px solid var(--line);padding:6px 0 12px;white-space:pre-wrap;overflow-wrap:anywhere}
+#comments time{font-size:12px;color:var(--muted)}
+#comments article button{min-height:24px;width:26px}
+#comments article button svg{width:15px;height:15px}
+#commentText{field-sizing:content;line-height:1.5;resize:none;max-height:100px}
+#comments>.row{align-items:center}
+.meetingEditor :is(.cardGrid,.cardMeta,.cardContent){display:contents}
+.meetingEditor :is(#addTaskItem,#comments,#groupLine){display:none}
+@media(max-width:735px){
+ #edit:not(.meetingEditor){padding:15px}
+ .cardGrid{grid-template-columns:minmax(0,1fr);gap:17px}
+ .cardMeta{border:0;border-top:1px solid var(--line);padding:15px 0 0}
+ #noteEditor{--note-min:120px}
+}

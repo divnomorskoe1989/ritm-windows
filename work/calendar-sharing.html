@@ -1,0 +1,41 @@
+<!-- Validate the recipient separately from the calendar settings form. -->
+<form id="sharePost" hidden></form>
+<section id="sharePanel" aria-label="Доступ к календарю" hidden>
+  <div id="shareNotice" class="row">
+   <div id="shareMsg" role="status" hidden></div>
+   <button id="shareReload" type="button" hidden>Обновить</button>
+  </div>
+  <div id="shareBanner" hidden>
+   <label id="shareChoice" hidden>Кто видит календарь<select id="shareVisibility" aria-describedby="shareExplain"></select></label>
+   <strong id="shareState"></strong><p id="shareExplain"></p>
+  </div>
+  <div id="shareGrant" hidden>
+   <p>Чтобы менять права, один раз разрешите «Ритму» управлять общим доступом к календарям в Google.</p>
+   <button type="button" id="shareAuth" class="primary">Разрешить в Google</button>
+  </div>
+  <details id="sharePeople" hidden>
+   <summary>Люди и группы <span id="shareCount"></span></summary>
+   <div id="shareForm" hidden>
+   <div class="shareInvite">
+    <div class="shareRecipient">
+     <select id="shareTarget" form="sharePost" aria-label="Кому дать доступ"><option value="user">Человек</option><option value="group">Группа Google</option></select>
+     <input id="shareMail" form="sharePost" aria-label="Адрес получателя" required type="email" placeholder="Имя или почта" maxlength="254" autocomplete="off">
+    </div>
+    <label>Права<select id="shareRole" form="sharePost"></select></label>
+    <button class="primary" type="submit" id="shareAdd" form="sharePost" data-i="plus">Добавить</button>
+   </div>
+   <small id="shareHint"></small>
+   </div>
+   <div id="shareList" hidden></div>
+   <p id="shareFoot" hidden></p>
+  </details>
+</section>
+<dialog id="shareReview" aria-labelledby="srTitle">
+ <h2 id="srTitle"></h2>
+ <p id="srCalendar"></p>
+ <div id="srRows"></div>
+ <p id="srNote"></p>
+ <label class="inline" id="srSend"><input id="srNotify" type="checkbox">Отправить уведомление через Google</label>
+ <div class="row"><button id="srCancel" type="button" autofocus data-close>Назад</button>
+  <button id="srApply" type="button" class="push primary"></button></div>
+</dialog>

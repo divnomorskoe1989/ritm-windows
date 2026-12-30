@@ -1,0 +1,72 @@
+#gcAccess .shareManage,#gAuditRows .shareManage,#gSharing{color:var(--accent);font-size:13px;font-weight:600;min-height:30px;padding:4px 0}
+#gcAccess .shareManage{margin-top:5px}
+#google #gManageBox{display:grid;justify-items:start;gap:3px}
+#gSharing{text-align:left;white-space:normal}
+#gAuditRows>div{border:1px solid var(--line);border-radius:11px;padding:4px 9px 5px}
+#gAuditRows .shareManage{margin:0 6px}
+#gAuditRows .accessView{background:transparent;padding:5px}
+#sharePanel,#shareReview{overflow-wrap:anywhere;overscroll-behavior:contain}
+#sharePanel{margin-bottom:16px;border:0;padding:0}
+#sharePanel #shareNotice{padding:0;gap:6px}
+#shareReview{width:min(455px,95vw)}
+#shareReview h2{font-size:19px;line-height:1.28;margin:0}
+#sharePanel small,#sharePanel p,#shareReview p{font-size:13px;color:var(--muted);line-height:1.45;margin:0}
+#shareNotice:has(#shareMsg[hidden]){display:none}
+#shareNotice:not(:last-child){margin-bottom:8px}
+#sharePeople{border-bottom:1px solid var(--line);margin-top:3px}
+#sharePeople summary{display:flex;align-items:center;gap:8px;cursor:pointer;list-style:none;padding:11px 0;font-size:14px;font-weight:600;color:#253e42}
+#sharePeople summary:hover{color:var(--accent)}
+#sharePeople summary::after{content:'';width:7px;height:7px;border:solid var(--muted);border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:-4px 8px 0 auto}
+#sharePeople[open] summary::after{transform:rotate(225deg);margin-top:4px}
+#shareCount{background:#edf3f2;color:#566b70;border-radius:6px;padding:2px 7px;font-size:12px;font-weight:500}
+#shareCount:empty{display:none}
+#sharePeople[open]{padding-bottom:12px}
+#sharePanel #shareForm{display:grid;gap:7px;padding-bottom:8px}
+#sharePeople #shareFoot{margin-top:6px}
+#shareList{max-height:min(32vh,265px);overflow:auto;scrollbar-width:thin}
+#shareBanner,#shareMsg{padding:12px 14px;border-radius:10px;background:#eff8f6;color:var(--accent)}
+#shareBanner p{margin-top:4px;color:#42585b}
+#shareBanner[data-kind=public]{background:#fff5e7;color:#94500d}
+#shareBanner[data-kind=shared]{background:#eef5fc;color:#315b95}
+#shareChoice{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:8px;color:inherit;font-weight:600;font-size:14px}
+#shareVisibility{max-width:100%;width:270px;min-height:36px;font-size:14px;font-weight:500;cursor:pointer}
+#gcForm #shareExplain{margin-top:5px;font-size:12px}
+#shareMsg{font-size:13px}
+#shareMsg.error{color:#a52a35;background:#fff2f1}
+#shareGrant button{margin-top:10px}
+.shareInvite{display:grid;grid-template-columns:1.15fr 1fr auto;align-items:end;gap:8px}
+.shareInvite label,.shareRecipient{min-width:0}
+.shareInvite :is(input,select,button){min-height:37px}
+.shareRecipient{display:grid;gap:5px}
+#shareTarget{width:auto;max-width:100%;justify-self:start;min-height:0;font-size:13px;background-color:transparent;border:0;padding:0;color:var(--muted);cursor:pointer}
+#shareHint,#shareFoot{font-size:12px!important}
+#shareList{border-top:1px solid var(--line)}
+#shareList article{display:flex;align-items:center;gap:9px;min-height:52px;padding:8px 0}
+#shareList article+article{border-top:1px solid var(--line)}
+#shareList article>span{display:grid;gap:3px;flex:1;min-width:0;font-size:14px}
+#shareList article>small{font-size:13px;padding-right:6px}
+#shareList article>select{width:207px;max-width:48%;font-size:13px}
+#shareList option[value="remove"]{color:#a52a35}
+#shareList article>button{padding-inline:7px;font-size:13px;color:#a52a35}
+#shareReload{color:var(--accent);font-size:13px}
+#shareMsg{flex:1}
+#shareReview p{margin:12px 0}
+#shareReview .row{margin-top:17px;flex-wrap:wrap}
+#srRows{background:#f4f8f8;padding:3px 13px;border-radius:10px;max-height:37vh;overflow:auto;scrollbar-width:thin}
+#srRows div{padding:10px 0}
+#srRows div+div{border-top:1px solid var(--line)}
+#srRows small{display:block;color:var(--muted);font-size:13px;margin-top:3px}
+#srApply.risk{background:#b73442}
+#srApply.risk:hover{background:#992735}
+#srNotify{flex:none}
+@media(max-width:570px){
+ .shareInvite{grid-template-columns:minmax(0,1fr) auto}
+ .shareRecipient{grid-column:1/-1}
+ #shareChoice{align-items:stretch;flex-direction:column}
+ #shareVisibility{width:100%}
+ #shareList article{flex-wrap:wrap;gap:4px}
+ #shareList article>span{flex-basis:100%}
+ #shareList article>select{max-width:100%;flex:1}
+ #shareList article>button{margin-left:auto}
+ #shareReview{padding:16px}
+}

@@ -1,0 +1,19 @@
+#meetingReminders,#meetingReminderCustom{margin:0;border:0;padding:0;min-width:0}
+#meetingReminders{border-top:1px solid var(--line);padding-top:10px;container-type:inline-size}
+#meetingReminders .mrHead{display:flex;align-items:center;justify-content:space-between;gap:4px 8px;flex-wrap:wrap}
+#meetingReminderLabel{font-weight:600;color:#294642}
+#meetingReminderMode{width:auto;color:var(--accent);background:#eff8f5;border-color:#deede9;font-weight:600}
+#meetingReminderHint{margin-top:5px;font-size:12px;line-height:1.5;color:var(--muted)}
+#meetingReminders :is(input,select){font-size:13px;padding:6px;min-height:32px}
+#meetingReminderRows{display:grid;gap:6px;margin-top:8px}
+#meetingReminders .mrRow{display:grid;grid-template-columns:minmax(118px,1fr) minmax(68px,23%) 64px 28px;gap:6px;align-items:center}
+#meetingReminders .mrRow button{width:28px;min-height:28px}
+#meetingReminders .mrRow input{text-align:right}
+#meetingReminderAdd{color:var(--accent);font-size:13px;padding:0 6px;margin:4px 0 0 -6px;min-height:29px}
+#meetingReminders svg{width:16px;height:16px}
+@container (max-width:306px){
+ #meetingReminders .mrRow{grid-template-columns:1fr 64px 28px;gap:4px 6px}
+ #meetingReminders .mrRow select:first-child{grid-column:1/3}
+ #meetingReminders .mrRow button{grid-area:1/3}
+ #meetingReminderRows{gap:10px}
+}

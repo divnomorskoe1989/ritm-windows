@@ -1,0 +1,14 @@
+<dialog id="tagDialog"><form id="tagForm">
+<div class="row"><h2 id="tagHeading">Новая метка</h2><button class="icon push" type="button" data-i="x" title="Закрыть" data-close></button></div>
+<label>Название<input id="tagName" required maxlength="60" placeholder="Например, Звонки" autofocus></label>
+<div class="row actions"><button type="button" class="danger" id="removeTag" data-i="trash">Удалить</button><button type="button" class="push" data-close>Отмена</button><button class="primary">Сохранить</button></div>
+</form></dialog>
+<dialog id="filterDialog"><form id="filterForm">
+<div class="row"><h2 id="filterHeading">Новый фильтр</h2><button class="icon push" type="button" data-i="x" title="Закрыть" data-close></button></div>
+<label>Название<input id="filterName" required maxlength="80" placeholder="Например, Встречи на неделе" autofocus></label>
+<label>Срок<select id="filterDate"><option value="">Любой</option><option value="today">Сегодня</option><option value="tomorrow">Завтра</option><option value="week">Следующие 7 дней</option><option value="late">Просроченные</option></select></label>
+<label>Список<select id="filterCat"></select></label>
+<label>Метка<select id="filterTag"></select></label>
+<label>Текст в задаче или заметке<input type="search" id="filterText" maxlength="150" placeholder="Любой текст"></label>
+<div class="row actions"><button type="button" class="danger" id="removeFilter" data-i="trash">Удалить</button><button type="button" class="push" data-close>Отмена</button><button class="primary">Сохранить</button></div>
+</form></dialog>

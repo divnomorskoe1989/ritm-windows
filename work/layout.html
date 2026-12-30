@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; frame-src 'self' about:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Ритм</title><style>/*STYLE*/</style></head>
+<body>
+<div id="shade"></div>
+<nav><div class="sig"></div><button id="calBtn" data-i="calendar" title="Календарь"></button><button id="listBtn" data-i="list" title="Задачи" aria-label="Задачи"></button><button id="mindBtn" data-i="mind" title="Карты мыслей · MyMind" aria-label="MyMind"></button><button id="pomBtn" data-i="timer" title="Помодоро"></button><div id="updateDock" hidden>
+  <button type="button" id="updateBadge" aria-haspopup="dialog" aria-label="Доступно обновление">
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.25"/><path d="M12 16V8m-3.5 3.5L12 8l3.5 3.5"/></svg>
+  </button>
+  <div id="updateNotice" hidden>
+    <div role="status"><strong>Доступно обновление</strong><small id="updateLabel"></small></div>
+    <button id="updateShow" type="button" aria-haspopup="dialog">Обновить</button>
+    <button class="icon" id="updateDismiss" type="button" title="Скрыть подсказку" aria-label="Скрыть подсказку" data-i="x"></button>
+  </div>
+</div>
+<button id="cloud" data-i="cloud" title="Google Календарь"></button></nav>
+<aside id="side">
+<div class="brand row"><svg width="35" height="35" viewBox="0 0 36 36"><rect width="36" height="36" rx="11" fill="#007867"/><circle cx="18" cy="18" r="11" stroke="white" fill="none" stroke-width="2.2" stroke-dasharray="55 15" transform="rotate(-70 18 18)" stroke-linecap="round"/><path d="M18 11v7l5 3" fill="none" stroke="white" stroke-width="2.3" stroke-linecap="round"/><circle cx="11" cy="9.5" r="2" fill="#a5efcb"/></svg>Ритм
+<button class="icon push" id="prefs" data-i="settings" title="Настройки и резервная копия"></button><button id="closeSide" class="icon narrow" data-i="x" title="Свернуть"></button></div>
+<div id="taskNav"></div>
+<section class="month"><div class="row"><strong id="monthName"></strong><button class="icon push" id="prior" title="Предыдущий месяц" data-i="left"></button><button class="icon" id="nextM" title="Следующий месяц" data-i="right"></button></div><div id="mini"></div></section>
+<section id="filters"><div class="row"><strong>Категории</strong><button id="showAll" class="push">Все</button><button class="icon" data-i="plus" id="newCat" title="Создать категорию"></button></div><div id="cats"></div></section>
+<section class="pomo">
+<div class="row"><strong>Помодоро</strong><button class="icon push" id="history" data-i="history" title="История фокуса"></button><button class="icon" id="tune" data-i="tune" title="Настроить таймер"></button></div>
+<div class="dial"><svg viewBox="0 0 180 180"><circle cx="90" cy="90" r="81" stroke="#dfebe8" stroke-width="6" fill="none"/><circle id="progress" cx="90" cy="90" r="81" stroke="currentColor" stroke-width="6" fill="none" pathLength="100" stroke-dasharray="100" stroke-linecap="round" transform="rotate(-90 90 90)"/><g id="ticks"></g></svg><div id="phase">Фокус</div><div id="clock"></div><div id="dots"></div></div>
+<select id="pick" aria-label="Задача для фокуса"></select>
+<div class="row controls"><button id="reset" class="icon" title="Сбросить" data-i="reset"></button><button class="primary" id="run"></button><button id="skip" class="icon" title="Пропустить этап" data-i="skip"></button></div>
+<button id="total" title="Открыть историю"></button>
+</section>
+</aside>
+<main>
+<header class="row"><button id="expand" class="icon narrow" data-i="menu" title="Календарь и помодоро"></button>
+<h1 id="period"></h1><div id="listSearch" class="push row" hidden><span data-i="search"></span><input type="search" id="taskSearch" placeholder="Поиск задач" aria-label="Поиск задач" maxlength="150"></div>
+<button id="findEvents" class="icon push" data-i="search" title="Поиск по календарю" aria-label="Поиск по календарю"></button>
+<button id="add" class="icon" data-i="plus" title="Новая задача (N)"></button>
+<select id="modes" aria-label="Вид календаря"><option value="7">Неделя</option><option value="1">День</option><option value="5">5 дней</option></select>
+<div class="row nav"><button id="prev" class="icon" data-i="left" title="Назад (←)"></button><button id="today" title="Вернуться к текущему времени (T)">Сегодня</button><button id="next" class="icon" title="Вперёд (→)" data-i="right"></button></div>
+<button class="narrow" id="tiny" title="Открыть помодоро"></button>
+</header>
+<button id="quickTask" data-i="plus" hidden>Добавить задачу</button>
+<div id="agenda" hidden></div><div id="top"></div><div id="timeline"><div id="grid"></div></div>
+<footer class="row"><span id="summary"></span><span class="push" id="help">Перетащите событие на другой день или время</span><button class="icon" id="zoomOut" data-i="minus" title="Уменьшить масштаб"></button><button class="icon" id="zoomIn" data-i="plus" title="Увеличить масштаб"></button></footer>
+</main>
+<!--FOCUS-->
+<!--MAP-->
+<!--TASKS-->
+<dialog id="edit"><form id="taskform">
+<div class="row"><h2 id="editorName" hidden></h2>
+<div class="typeSwitch row" role="group" aria-label="Тип записи"><button id="modeTask" type="button" data-i="list">Задача</button><button id="modeMeeting" type="button" data-i="calendar">Встреча</button></div><button type="button" class="icon push" data-i="x" title="Закрыть" data-close></button></div>
+<div id="originBar" class="row" hidden><button type="button" id="backToMind" data-i="mind"><span class="cut"></span></button><button type="button" id="useTopicTitle" hidden>Взять название с карты</button><button type="button" id="goToTask" data-i="calendar">Показать в календаре</button></div>
+<section id="seriesBar" hidden>
+ <div class="row"><strong data-i="repeat">Повторяющаяся встреча</strong>
+ <div class="row" role="group" aria-label="Область изменений" id="seriesScope">
+  <button type="button" id="oneEvent">Только эта</button>
+  <button type="button" id="followingEvents">Эта и все последующие</button>
+  <button type="button" id="allEvents">Вся серия</button>
+ </div></div>
+ <small id="seriesInfo" role="status"></small>
+</section>
+<div class="cardGrid"><div class="cardContent">
+<div class="taskNameBar row"><input id="name" placeholder="Название задачи" aria-label="Название задачи" required maxlength="200" autocomplete="off" autofocus><button type="button" class="icon" id="addTaskItem" title="Добавить пункт чек-листа" aria-label="Добавить пункт чек-листа" data-i="plus"></button></div>
+<div id="noteEditor"><textarea id="notes" rows="5" maxlength="4000" placeholder="Добавить заметку…" aria-label="Заметка"></textarea></div>
+<section id="comments"><div id="commentList"></div>
+<div class="row"><textarea rows="1" id="commentText" placeholder="Комментарий для себя…" maxlength="2000" aria-label="Комментарий"></textarea><button type="button" class="icon" id="addComment" data-i="plus" title="Добавить комментарий (Ctrl+Enter)" aria-label="Добавить комментарий"></button></div></section>
+</div><div class="cardMeta">
+<div class="editorBody"><div class="editorBasics">
+<div class="meetLabel">Детали встречи</div>
+<div class="row pairs"><label><span id="eventFrom">Дата начала</span><input id="date" type="date" min="1900-01-01" max="2199-12-31" required></label><label><span id="eventTo">Дата окончания</span><input id="until" type="date" min="1900-01-01" max="2199-12-31" required></label></div><div class="row"><label class="inline"><input type="checkbox" id="all">Весь день</label><label class="inline"><input type="checkbox" id="annual">Ежегодно</label></div>
+<div id="hours" class="row pairs"><label>Начало<input id="start" type="time" required></label><label>Конец<input id="end" type="time" required></label></div>
+<label><span id="categoryCaption">Категория</span><select id="category"></select></label><div id="remoteInfo" hidden></div><div id="taskAccess" hidden></div>
+</div><div id="meetingOptions" hidden>
+<div class="meetLabel" id="inviteHeader">В приглашении</div>
+<p id="inviteHint"></p>
+<button type="button" id="linkCalendar" data-i="cloud" hidden>Подключить Google Календарь</button>
+<div id="guestPanel" hidden>
+<label id="guestCaption"><span id="guestLabel">Гости</span><textarea id="guestEmails" maxlength="8000" rows="2" placeholder="Имя или почта · несколько адресов через запятую" autocomplete="off" spellcheck="false"></textarea></label>
+<label>Видеосвязь<select id="videoKind"><option value="">Без видеосвязи</option><option value="meet">Создать ссылку Google Meet</option><option value="url">Своя ссылка · Zoom или другой сервис</option></select></label>
+<label hidden>Ссылка на встречу<input type="url" id="videoUrl" maxlength="2048" placeholder="https://" autocomplete="off"></label>
+</div>
+<div id="videoPanel" hidden><label id="videoInfo" for="existingUrl"></label><div class="row" id="videoLinkRow"><input readonly id="existingUrl"><button type="button" class="icon" id="copyVideo" data-i="copy" title="Копировать ссылку"></button></div></div>
+<label id="invTextLabel">Текст приглашения<textarea id="invitationText" rows="3" maxlength="3000" placeholder="Например, обсудим план и сроки проекта"></textarea></label>
+</div></div>
+<label id="localOnly" hidden><span class="row"><strong>Личная заметка</strong><small>Только на этом ПК</small></span><textarea id="privateNote" maxlength="4000" rows="2" placeholder="Что подготовить или уточнить на встрече"></textarea></label>
+<label id="groupLine">Группа<input id="taskGroup" list="knownGroups" maxlength="60" autocomplete="off" placeholder="Без группы"><datalist id="knownGroups"></datalist></label>
+<div id="syncLine" hidden><label class="inline"><input id="syncOne" type="checkbox"><span id="syncCaption"></span></label><small id="syncHelp"></small></div>
+<div id="tagBox"><label>Метки<input id="taskTags" placeholder="Через запятую" autocomplete="off"></label><div id="tagChoices"></div></div>
+<label class="inline"><input id="done" type="checkbox">Выполнено</label></div></div>
+<div class="row actions"><button hidden type="button" id="cancelMeeting" class="danger" data-i="x">Отменить встречу</button><button type="button" id="del" class="icon danger" title="Удалить задачу" data-i="trash"></button><button type="submit" class="primary push" id="save">Сохранить</button><button id="focusNow" data-i="play" type="submit">В фокус</button></div>
+</form></dialog>
+<dialog id="settings"><form id="config">
+<div class="row"><h2>Настройки</h2><button type="button" data-close class="icon push" data-i="x" title="Закрыть"></button></div>
+<label>Начало недели<select id="first"><option value="mon">С понедельника</option><option value="rolling">С выбранного дня</option></select></label>
+<div class="row pairs"><label>Новая задача, мин<input type="number" id="length" min="5" max="720" required></label><label class="inline"><input type="checkbox" id="completed">Показывать выполненные</label></div>
+<strong>Помодоро</strong>
+<div class="row pairs"><label>Фокус, мин<input type="number" id="work" min="1" max="180" required></label><label>Перерыв, мин<input type="number" id="rest" min="1" max="60" required></label></div>
+<div class="row pairs"><label>Длинная пауза, мин<input type="number" id="long" min="1" max="90" required></label><label>Через сколько сессий<input type="number" id="cycle" min="2" max="10" required></label></div>
+<label class="inline"><input type="checkbox" id="sound">Сигнал в конце этапа</label>
+<div class="backup"><strong>Интеграции</strong><div class="row"><button id="gSettings" type="button" data-i="cloud">Google Календарь</button></div></div>
+<div class="backup"><strong>Данные на этом ПК</strong><div class="row"><button id="export" type="button" data-i="down">Сохранить копию</button><button id="import" type="button">Восстановить</button></div><input hidden type="file" id="restore" accept="application/json,.json"></div>
+<div class="backup" id="updates" hidden>
+  <div class="row"><strong>Обновления</strong><small class="push">Ритм <span id="updateVersion"><!--VERSION--></span></small></div>
+  <label class="inline"><input type="checkbox" id="updateAuto">Проверять раз в сутки на GitHub</label>
+  <div class="row"><button type="button" id="updateCheck" data-i="reset">Проверить обновления</button>
+  <button type="button" id="updateView" hidden>Что нового</button></div>
+  <small id="updateStatus" role="status"></small>
+</div>
+<button class="primary">Сохранить настройки</button>
+</form></dialog>
+<dialog id="releaseDialog" aria-labelledby="releaseTitle" aria-describedby="updateWarning">
+  <h2 id="releaseTitle"></h2>
+  <p id="updateNotes"></p>
+  <p id="updateWarning">Сохраните изменения перед установкой. «Ритм» закроется и запустится снова.</p>
+  <p id="updateProgress" role="status"></p>
+  <div class="row actions">
+    <button id="updateLater" type="button" autofocus>Позже</button>
+    <button id="updateInstall" class="primary push" type="button" data-i="down">Обновить</button>
+  </div>
+</dialog>
+<dialog id="cat" aria-labelledby="catTitle"><form id="catForm">
+  <div class="row cat-head"><h2 id="catTitle">Категория</h2><button class="icon push" type="button" data-i="x" title="Закрыть" data-close></button></div>
+  <label for="catName">Название<input id="catName" placeholder="Например, Работа" aria-label="Название категории" maxlength="80" required autofocus></label>
+  <div class="cat-palette">
+    <span id="catPaletteTitle">Цвет категории</span>
+    <div id="colors" role="group" aria-labelledby="catPaletteTitle"></div>
+    <label class="cat-custom" for="color">Свой цвет
+      <span class="cat-picker"><span class="cat-sample"></span><span id="catHex"></span><span data-i="chev"></span>
+        <input type="color" id="color" aria-label="Свой цвет" title="Выбрать свой цвет">
+      </span>
+    </label>
+  </div>
+  <section id="pairing" hidden>
+    <label for="pairSelect">Связать с Google Календарём</label>
+    <select id="pairSelect"></select>
+    <div id="pairInfo"></div><div id="pairAccess"></div>
+    <label class="inline"><input id="pairAuto" type="checkbox">Создавать события в Google для новых разовых задач</label>
+    <button id="pairTransfer" type="button" data-i="upload">Перенести задачи</button><div class="row" id="pairTools">
+      <button type="button" id="pairEdit" data-i="tune">Настройки календаря</button>
+    </div>
+  </section>
+  <div class="row cat-actions">
+    <button id="dropCat" class="danger" type="button" data-i="trash" title="Удалить категорию">Удалить</button>
+    <button type="button" class="push" data-close>Отмена</button>
+    <button type="submit" class="primary">Сохранить</button>
+  </div>
+</form></dialog>
+<dialog id="transfer" aria-labelledby="transferTitle"><h2 id="transferTitle">Перенести задачи</h2>
+<strong id="transferInfo"></strong>
+<p>Будут созданы связанные события с названием и временем. Их смогут видеть пользователи календаря. Личные заметки, чек-листы, метки и комментарии останутся на ПК.</p>
+<div id="transferAccess"></div>
+<fieldset><label class="inline"><input id="transferAll" type="checkbox">Все доступные задачи</label><div id="transferRows"></div></fieldset>
+<p id="transferReport" role="status"></p>
+<div class="row actions"><button type="button" id="transferCancel" data-close>Закрыть</button><button type="button" class="primary push" id="transferGo">Отправить</button></div>
+</dialog>
+<dialog id="eventSearch" aria-labelledby="findTitle">
+<div class="row"><h2 id="findTitle">Поиск по календарю</h2><button class="push icon" type="button" data-i="x" title="Закрыть" data-close></button></div>
+<form id="findForm">
+ <div class="row"><input type="search" id="findQuery" aria-label="Часть названия" required maxlength="150" autocomplete="off" placeholder="Часть названия задачи или события" autofocus><button class="primary" type="submit">Найти</button></div>
+ <div class="pairs"><label>С<input type="date" id="findFrom" required min="1900-01-01" max="2199-12-31"></label><label>По<input type="date" id="findTo" required min="1900-01-01" max="2199-12-31"></label></div>
+</form>
+<p id="findStatus" role="status"></p><div id="findRows"></div>
+</dialog>
+<!--GOOGLE-->
+<dialog id="log"><div class="row"><h2>История фокуса</h2><button class="icon push" data-close data-i="x" title="Закрыть"></button></div><div id="records"></div></dialog>
+<dialog id="ask"><h2 id="question"></h2><p id="detail"></p><div class="row"><button data-close>Отмена</button><button class="primary push" id="yes">Продолжить</button></div></dialog>
+<div id="toast" role="status" hidden></div>
+<script>/*JS*/</script></body></html>

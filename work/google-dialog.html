@@ -1,0 +1,114 @@
+<dialog id="mapSending"><h2>Сохраняем встречи в Google…</h2><p>Дождитесь ответа календаря.</p></dialog>
+<dialog id="inviteDialog"><form method="dialog">
+  <h2>Отправить приглашения?</h2>
+  <div><strong id="inviteName"></strong><p id="inviteWhen"></p></div>
+  <div class="inviteDetails">
+    <div>Календарь</div><span id="inviteFrom"></span>
+    <div>Получатели</div><span id="inviteRecipients"></span>
+    <div>Видеосвязь</div><span id="inviteMeeting"></span>
+    <div>Описание</div><span id="inviteText"></span>
+  </div>
+  <p>Google Календарь отправит гостям приглашение по электронной почте. Время и состав гостей можно изменить в «Ритме».</p>
+  <div class="row actions"><button value="cancel" autofocus>Назад</button><button class="primary push" id="inviteSend" value="send">Создать и отправить</button></div>
+</form></dialog>
+<dialog id="cancelMeetingDialog" aria-labelledby="cancelTitle">
+ <form method="dialog">
+  <h2 id="cancelTitle">Отменить встречу?</h2>
+  <div id="cancelSummary"><strong></strong><span></span><small></small></div>
+  <div id="cancelGuests"><b></b><div></div></div>
+  <p id="cancelImpact"></p>
+  <div class="row actions"><button value="back" autofocus>Назад</button><button class="primary push" id="confirmCancelMeeting" value="confirm">Отменить и уведомить</button></div>
+ </form>
+</dialog>
+<dialog id="updateDialog" aria-labelledby="updateTitle"><form method="dialog">
+  <h2 id="updateTitle">Отправить изменения?</h2>
+  <div id="updateSummary"></div>
+  <div id="updateGroups"></div>
+  <p>Google разошлёт уведомления по указанным адресам. Ваши напоминания и личную заметку гости не увидят.</p>
+  <div class="row actions"><button value="cancel" autofocus>Назад</button><button class="primary push" id="confirmUpdate" value="send">Сохранить и отправить</button></div>
+</form></dialog>
+<dialog id="google" aria-labelledby="gTitle" aria-describedby="gMessage">
+  <div class="row gHead">
+    <div>
+      <div class="gSection" id="gMode">Интеграции</div>
+      <h2 id="gTitle">Google Календарь</h2>
+    </div>
+    <button type="button" class="icon push" data-i="x" title="Закрыть" aria-label="Закрыть" data-close></button>
+  </div>
+  <p id="gMessage" role="status" aria-live="polite"></p>
+  <p id="gIntro">Выберите аккаунт в браузере, затем отметьте свои календари или подписки. Их события появятся рядом с локальными задачами.</p>
+  <div id="gSetup" hidden>
+    <p>Для синхронизации нужен ваш проект Google Cloud. Без него локальные задачи и календарь доступны как обычно.</p>
+    <details>
+      <summary>Подключить свой проект Google</summary>
+      <p>Включите Google Calendar API в проекте и выберите JSON-файл клиента OAuth для настольного приложения.</p>
+      <button type="button" id="gConfigure">Выбрать файл клиента</button>
+    </details>
+  </div>
+  <button type="button" class="primary" id="connect">Войти через Google</button>
+  <div id="gPanel" hidden>
+    <div id="gSwitch" hidden>
+      <button type="button" class="primary" id="gPersonal">Перейти на личный вход</button>
+      <p>Один раз подтвердите доступ в браузере. До этого момента сохранится прежнее подключение.</p>
+    </div>
+    <div class="row newCalendarRow"><h3 id="gCalendarsTitle">Календари для синхронизации</h3>
+      <button id="gcAdd" type="button" class="push" data-i="plus" title="Создать календарь в Google" hidden>Создать</button></div>
+    <div class="typeSwitch row" id="gGroups" role="group" aria-label="Группа календарей" hidden>
+      <button id="gOwn" type="button" aria-pressed="true">Мои</button>
+      <button id="gOther" type="button" aria-pressed="false">Другие</button>
+    </div>
+    <div class="row gSearch">
+      <input id="gFind" type="search" placeholder="Поиск по всем календарям" aria-label="Поиск по всем календарям" autocomplete="off">
+      <button id="gByUrl" type="button" class="primary" data-i="plus">По ссылке</button>
+    </div>
+    <div id="gNoMatch" hidden>Ничего не найдено</div>
+    <div id="gCalendarList" role="group" aria-labelledby="gCalendarsTitle"></div>
+    <div id="gOtherInfo" hidden>
+     <p id="gOtherHint"></p>
+     <button id="gOtherRead" type="button" class="primary" hidden>Подключить события</button>
+     <button id="gOtherWrite" type="button" hidden>Разрешить редактирование событий</button>
+    </div>
+    <p id="gChoiceHint">Галочка включает синхронизацию в «Ритме». Чтобы изменить конкретный календарь или связать его с категорией, нажмите •••.</p>
+    <div id="gManageBox"><p id="gManageInfo"></p><button id="gAccessAll" type="button" hidden>Кто видит мои календари</button><button id="gSharing" type="button" hidden>Разрешить изменение прав доступа</button><button id="gManage" type="button">Разрешить управление</button></div>
+    <div id="gPeopleBox">
+     <button id="gContacts" type="button">Подключить Google Контакты</button>
+     <small id="gPeopleInfo"></small>
+    </div>
+    <div class="row gActions">
+      <button type="button" id="disconnect" class="danger">Отключить</button>
+      <button type="button" id="gRefresh" class="push">Обновить</button>
+      <button type="button" id="gApply" class="primary">Сохранить</button>
+    </div>
+  </div>
+</dialog>
+<dialog id="subscribe" aria-labelledby="subTitle">
+ <form id="subForm" autocomplete="off">
+  <h2 id="subTitle">Добавить по ссылке</h2>
+  <label>Ссылка или ID календаря<input id="subUrl" type="text" required autofocus maxlength="4000" placeholder="https://calendar.google.com/…" spellcheck="false"></label>
+  <small>Подойдёт ссылка Google Календаря, адрес почты владельца для его основного календаря или публичный адрес iCal (.ics, webcal).</small>
+  <section id="subInfo" hidden><strong id="subName"></strong><p id="subWhat"></p>
+   <select id="subOptions" aria-label="Добавленный календарь" hidden></select>
+   <button id="subAlternate" type="button" hidden>Открыть форму «Добавить по URL»</button>
+  </section>
+  <p role="status" id="subMessage" hidden></p>
+  <div class="row actions"><button type="button" data-close>Отмена</button><button type="submit" id="subNext" class="push primary">Проверить</button></div>
+ </form>
+</dialog>
+<dialog id="gAudit" aria-labelledby="gAuditTitle">
+  <div class="row"><h2 id="gAuditTitle">Кто видит мои календари</h2><button class="icon push" type="button" data-i="x" title="Закрыть" aria-label="Закрыть" data-close></button></div>
+  <p>Права на календари целиком. Гости отдельных встреч могут видеть приглашения.</p>
+  <div id="gAuditRows"></div>
+  <div class="row"><small id="gAuditStatus" role="status"></small><button class="primary push" type="button" data-close>Готово</button></div>
+</dialog>
+<dialog id="gcNew" aria-labelledby="gcNewTitle"><form id="gcNewForm" autocomplete="off">
+ <div class="row"><h2 id="gcNewTitle">Новый календарь Google</h2><button class="icon push" type="button" data-i="x" title="Закрыть" aria-label="Закрыть" data-close></button></div>
+ <label>Название<input id="gcNewName" maxlength="255" required autofocus placeholder="Например, Консультации"></label>
+ <label>Описание<textarea id="gcNewInfo" maxlength="4000" rows="2" placeholder="Необязательно"></textarea></label>
+ <label>Место<input id="gcNewPlace" maxlength="512" placeholder="Необязательно"></label>
+ <label>Часовой пояс<input id="gcNewZone" list="gcNewZones" required maxlength="128" spellcheck="false"></label>
+ <datalist id="gcNewZones"></datalist>
+ <p>Календарь появится в вашем аккаунте Google и в «Ритме». После создания можно проверить доступ, выбрать цвет и привязать категорию.</p>
+ <p id="gcNewMsg" role="status" hidden></p>
+ <div class="row actions"><button class="push" type="button" data-close>Отмена</button>
+ <button type="submit" class="primary" id="gcCreate">Создать в Google</button></div>
+</form></dialog>

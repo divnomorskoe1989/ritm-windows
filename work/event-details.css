@@ -1,0 +1,60 @@
+/* Existing Google events. Keep the local note and actions within reach on short screens. */
+#edit.eventView{width:min(920px,96vw)}
+.eventView #taskform{max-height:calc(94vh - 46px)}
+.eventView #taskform>.row,.eventView #localOnly{flex:none}
+.eventView .editorBody{grid-template-columns:repeat(2,minmax(0,1fr));min-height:0;overflow:auto;scrollbar-width:thin;overscroll-behavior:contain;padding:4px}
+.eventView #privateNote{max-height:18vh}
+.eventView #meetingOptions,.eventView .editorBasics{grid-template-columns:minmax(0,1fr)}
+.eventView #inviteHeader{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-block:-5px}
+.eventView #inviteHeader button{font-size:13px;font-weight:600;min-height:29px;padding:0 6px;color:var(--accent)}
+.eventView #name:disabled{opacity:1;color:#203638}
+.eventView #invitationText{line-height:1.55;field-sizing:content;min-height:76px;max-height:150px;scrollbar-width:thin}
+.eventView :is(input,textarea):disabled{color:#3e5659}
+.evDetails{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;font-size:14px;line-height:1.4;overflow-wrap:anywhere}
+.evDetails small{font-size:12px;color:var(--muted)}
+.evLine{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.evBody{flex:1;min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:2px;white-space:pre-line}
+.evHost{padding:10px 11px 11px 14px;background:#eff8f5;border-radius:10px}
+.evHost bdi{font-weight:600;font-size:15px}
+.evHost small:first-child{color:var(--accent);font-weight:600}
+.evHost small:last-child{font-size:13px;color:#42585b}
+.evSelf{margin-left:7px;padding:2px 6px;color:var(--accent);background:#dcefe9;border-radius:6px;font-size:11px;vertical-align:1px}
+.evCopy{width:28px;min-height:28px;color:var(--accent)}
+.evCopy:hover{background:#dff0eb}
+.evCopy svg{height:16px;width:16px}
+.evClipboard{flex-basis:100%}
+.evDetails summary{color:#375455;font-weight:600;cursor:pointer;font-size:13px;padding:8px 11px;border-radius:8px;background:#f4f7f7}
+.evDetails summary:hover,.evDetails details[open] summary{color:var(--accent);background:var(--hover)}
+.evFold{max-height:min(32vh,270px);overflow:auto;scrollbar-width:thin;padding:0 6px}
+.evFold .evLine{padding:7px 4px;font-size:13px}
+.evFold .evLine+.evLine{border-top:1px solid var(--line)}
+.evComment{color:var(--muted);font-size:12px}
+@media(max-width:755px){
+ .eventView .editorBody{grid-template-columns:minmax(0,1fr)}
+ .eventView #meetingOptions{grid-row:1;border:0;padding:0}
+ .eventView .editorBasics{border-top:1px solid var(--line);padding-top:13px}
+ .eventView #localOnly>span{flex-wrap:wrap;gap:3px 8px}
+}
+@media(max-height:570px){
+ .eventView #taskform{max-height:none}
+ .eventView .editorBody{overflow:visible}
+}
+.removeGuest{color:var(--muted);font-size:12px;padding:4px 6px}
+.removeGuest:hover{color:#ae3a39;background:#fff0ee}
+.guestOut .evBody{opacity:.62;text-decoration:line-through}
+.guestOut button.removeGuest{background:#e8f4f1;color:var(--accent)}
+.guestOut .evCopy{display:none}
+
+#updateDialog{width:min(510px,94vw);overflow-wrap:anywhere}
+#updateSummary{display:grid;gap:4px;border-radius:12px;background:#eff8f5;padding:14px 16px}
+#updateSummary strong{font-size:16px}
+#updateSummary del,#updateSummary small{color:var(--muted);font-size:13px}
+#updateGroups{max-height:34vh;overflow:auto;scrollbar-width:thin}
+#updateGroups section{padding:10px 0;display:grid;gap:4px;font-size:14px}
+#updateGroups section+section{border-top:1px solid var(--line)}
+#updateGroups strong{font-size:13px;color:#415a77}
+#updateGroups .new strong{color:var(--accent)}
+#updateGroups .out strong{color:#ac353e}
+#updateDialog p{font-size:13px;color:var(--muted);line-height:1.45;margin:0}
+#updateDialog .actions{flex-wrap:wrap}
+@media(max-width:450px){#updateDialog{padding:15px}#updateDialog .actions button{font-size:13px;padding:7px}}

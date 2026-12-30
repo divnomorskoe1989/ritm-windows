@@ -1,0 +1,65 @@
+.repeatMark{display:inline-flex;vertical-align:-2px;margin-right:4px}
+.repeatMark svg{width:14px;height:14px;stroke-width:2}
+#seriesBar{flex:none;padding:9px 12px;border-radius:10px;background:#eff8f5;min-width:0}
+#seriesBar>.row{flex-wrap:wrap;justify-content:space-between}
+#seriesBar strong{display:flex;align-items:center;gap:7px;color:var(--accent);font-size:14px}
+#seriesInfo{display:block;color:#4b6061;margin-top:4px;font-size:12px;line-height:1.45}
+#seriesScope{background:#deede8;padding:3px;gap:3px;border-radius:9px;min-width:0;max-width:100%;align-items:stretch}
+#seriesScope button{min-height:28px;padding:3px 11px;font-size:13px;font-weight:600;color:#42625b;white-space:normal;line-height:1.25}
+#updateSummary .scopeWarning{color:#8c5518}
+#seriesScope button[aria-pressed=true]{background:white;color:var(--accent);box-shadow:0 1px 3px #29464220}
+#seriesScope button[aria-pressed=false]:hover{background:#ffffff80}
+#cancelMeeting{font-size:14px;padding:5px 8px;min-height:34px}
+#cancelMeetingDialog{width:min(490px,94vw);overflow-wrap:anywhere}
+#cancelSummary{display:grid;gap:4px;background:#f2f7f6;border-radius:11px;padding:14px;line-height:1.45}
+#cancelSummary small,#cancelImpact{color:var(--muted);font-size:13px}
+#cancelImpact{line-height:1.5;margin:0}
+#cancelGuests b{font-size:14px}
+#cancelGuests>div,#inviteRecipients,#updateGroups section>div{white-space:pre-line;line-height:1.55;min-width:0}
+#cancelGuests>div{max-height:24vh;overflow:auto;line-height:1.5;font-size:14px;margin-top:4px}
+#confirmCancelMeeting{background:#bf3840}
+#confirmCancelMeeting:hover{background:#a72b32}
+.responseSummary{display:flex;gap:4px;flex-wrap:wrap;margin-top:7px}
+.responseSummary button{border-radius:6px;padding:4px 8px;min-height:26px;font-size:12px;font-weight:500;line-height:1.4;background:#eef2f4;color:#53656a}
+.responseSummary button:hover{box-shadow:inset 0 0 0 1px currentColor}
+.responseSummary button[aria-pressed=true]{box-shadow:inset 0 0 0 2px currentColor}
+.evDetails .evSearch{width:100%;margin-top:7px;min-height:32px;padding:5px 9px;font-size:13px}
+.evGuests{margin-top:5px;max-height:clamp(150px,33vh,290px);scrollbar-gutter:stable;overflow-wrap:anywhere;container-type:inline-size}
+.evGuests::-webkit-scrollbar{width:7px}
+.evGuests::-webkit-scrollbar-thumb{background:#b4cfca;border-radius:10px}
+.evGuests::-webkit-scrollbar-track{background:#f0f6f5;border-radius:10px}
+.evGuests .evLine{gap:4px;padding:7px 2px}
+.evGuests .evBody{grid-template-columns:minmax(0,1fr) auto;column-gap:6px;align-items:baseline}
+.evGuests .evBody small:first-child{grid-area:1/2;font-size:12px;max-width:130px}
+.evGuests .evBody bdi{grid-area:1/1;font-weight:600}
+.evGuests .evBody>:nth-child(n+3){grid-column:1/-1}
+.evGuests .evBody .evLongComment summary{padding:1px 0;background:none;color:var(--accent);font-size:12px;font-weight:500}
+.evGuests .evEmpty{font-size:13px;color:var(--muted);padding:10px 0;text-align:center}
+@container (max-width:340px){
+ .evGuests .evBody{grid-template-columns:minmax(0,1fr)}
+ .evGuests .evBody small:first-child{grid-area:auto;max-width:none}
+}
+.responseSummary .accepted{background:#e2f5ee;color:#126856}
+.responseSummary .declined{background:#ffeded;color:#a52c3b}
+.responseSummary .tentative{background:#fff3dd;color:#89520e}
+.evLine[data-reply] .evBody small:first-child{display:flex;align-items:center;gap:5px}
+.evLine[data-reply] .evBody small:first-child:before{content:'';flex:none;width:7px;height:7px;background:var(--reply,#a3b0b4);border-radius:50%}
+.evLine[data-reply=accepted]{--reply:#219776}
+.evLine[data-reply=declined]{--reply:#d45665}
+.evLine[data-reply=tentative]{--reply:#d3931e}
+.evProposals{color:var(--accent);font-size:12px;text-align:left;justify-self:start;min-height:24px;padding:0 4px}
+.eventView #taskform>.actions,#cancelMeetingDialog .actions{flex-wrap:wrap}
+@media(max-width:480px){
+ #seriesScope{display:grid;width:100%;grid-template-columns:1fr 1.8fr 1fr}
+ #seriesScope button{font-size:12px;padding:4px 2px}
+ #cancelMeetingDialog{padding:16px}
+ #cancelMeetingDialog .actions button,.eventView #taskform>.actions button{font-size:13px;padding:6px}
+ #seriesBar{padding:7px 8px}
+ #seriesInfo{font-size:11px}
+ #cancelMeeting svg{display:none}
+ .eventView #privateNote{min-height:42px}
+}
+@media(max-height:680px) and (max-width:755px), (max-height:785px) and (max-width:480px){
+ .eventView:has(#seriesBar:not([hidden])) #taskform{max-height:none}
+ .eventView:has(#seriesBar:not([hidden])) .editorBody{overflow:visible}
+}

@@ -1,0 +1,68 @@
+name: Windows release
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Check publication files and release notes
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          node work/check-public.cjs
+          $source = Get-Content work/desktop/Ritm.cs -Raw
+          if ($source -notmatch 'AssemblyVersion\("(\d+\.\d+\.\d+)\.0"\)') {throw 'Missing version'}
+          $version = $Matches[1]
+          if ($env:GITHUB_REF_TYPE -eq 'tag' -and $env:GITHUB_REF_NAME -cne "v$version") {throw 'Tag and assembly versions differ'}
+          $sections = (Get-Content CHANGELOG.md -Raw) -split '(?m)^## '
+          if (!$sections[1] -or ($sections[1] -split '\r?\n')[0].Trim() -ne $version) {throw 'Missing changelog entry'}
+          $notes = (($sections[1] -split '\r?\n' | Select-Object -Skip 1) -join [Environment]::NewLine).Trim()
+          if (!$notes) {throw 'Empty notes'}
+          ($notes -replace '\[([^\]]+)\]\([^)]+\)', '$1') | Set-Content release-notes.txt -Encoding utf8
+      - name: Test and build without Google credentials
+        working-directory: work
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          node bundle.cjs
+          .\desktop\test-updates.ps1
+          .\desktop\test-access.ps1
+          .\desktop\test-cancellation.ps1
+          .\desktop\build.ps1 -Stage -Repository $env:GITHUB_REPOSITORY
+          npm install --no-save --ignore-scripts --no-audit --no-fund --package-lock=false playwright@1.62.1
+          node update-test.cjs
+          node google-test.cjs
+      - name: Verify executable and create checksum
+        run: |
+          $path = (Resolve-Path work/desktop/RitmNext.exe).Path
+          $app = [Reflection.Assembly]::Load([IO.File]::ReadAllBytes($path))
+          $resources = $app.GetManifestResourceNames()
+          if ($resources -contains 'ritm-google-desktop.json' -or $resources -notcontains 'ritm-repository.txt') {throw 'Unexpected resources'}
+          $reader = [IO.StreamReader]::new($app.GetManifestResourceStream('ritm-repository.txt'))
+          if ($reader.ReadToEnd() -cne $env:GITHUB_REPOSITORY) {throw 'Wrong update source'}
+          $reader.Dispose()
+          Copy-Item -LiteralPath $path -Destination Ritm.exe
+          "$((Get-FileHash Ritm.exe -Algorithm SHA256).Hash.ToLowerInvariant())  Ritm.exe" | Set-Content Ritm.exe.sha256 -Encoding ascii
+      - name: Publish stable release
+        if: github.event_name == 'push' && github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$env:GITHUB_REF_NAME" Ritm.exe Ritm.exe.sha256 --verify-tag --title "Ритм $env:GITHUB_REF_NAME" --notes-file release-notes.txt

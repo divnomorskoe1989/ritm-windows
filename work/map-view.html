@@ -1,0 +1,64 @@
+<div id="mind" hidden>
+  <div class="library" id="library">
+    <div class="row lib-title"><h2>Мои карты</h2><button class="icon push" id="mapImport" data-i="upload" title="Открыть файл MyMind (Ctrl+O)"></button><button class="icon" id="newMind" data-i="plus" title="Создать карту"></button></div>
+    <div class="map-search" data-i="search"><input id="mapSearch" type="search" placeholder="Поиск по картам" aria-label="Поиск по картам и темам"></div>
+    <div id="mapList"></div>
+    <button id="mapCreate" data-i="plus">Новая карта</button>
+    <input id="mapFile" hidden type="file" multiple accept=".mymind,.json">
+  </div>
+  <div id="libShade"></div>
+  <div id="canvasPane">
+    <div class="map-header row">
+      <button class="icon" id="toggleLib" title="Показать или скрыть карты" data-i="menu"></button>
+      <button id="mapName" title="Переименовать карту"><span class="cut"></span></button>
+      <span class="saved" id="mapSave" role="status"></span>
+      <button id="mapMore" class="icon" title="Действия с картой" data-i="more"></button>
+      <button id="mapPlan" class="primary push" disabled data-i="calendar"><span>В календарь</span><b hidden></b></button>
+    </div>
+    <div id="mapEmpty" hidden>
+      <div class="emptySymbol" data-i="mind"></div><h2>Создайте первую карту</h2>
+      <p>Добавьте темы и запланируйте их в календаре.</p>
+      <div class="row"><button id="emptyCreate" class="primary" data-i="plus">Новая карта</button><button id="emptyLoad">Открыть файл</button></div>
+    </div>
+    <div id="board">
+      <iframe id="mindFrame" title="Редактор MyMind" sandbox="allow-scripts"></iframe>
+      <div class="map-tools row">
+        <button data-cmd="undo" data-i="undo" title="Отменить (Ctrl+Z)"></button><button data-cmd="redo" data-i="redo" title="Повторить (Ctrl+Y)"></button><i></i>
+        <button data-cmd="child" data-i="branch" title="Добавить подтему (Tab)"><span>Подтема</span></button>
+        <button data-cmd="sibling" data-i="sibling" title="Соседняя тема (Enter)"></button>
+        <button data-cmd="edit" data-i="edit" title="Изменить тему (F2)"></button>
+        <button id="topicNote" data-i="note" title="Заметка к теме"></button>
+        <label id="statusWrap"><select id="nodeStatus" aria-label="Статус темы" title="Статус выбранных тем"><option value="mixed" disabled>Статус</option><option value="none">Без статуса</option><option value="true">Готово</option><option value="false">Не готово</option><option value="computed">По подтемам</option></select></label><button id="topicColor" title="Цвет ветки"><b></b></button><i></i>
+        <button data-cmd="delete" data-i="trash" title="Удалить тему с ветками (Delete)"></button>
+      </div>
+      <div id="mapColors" hidden></div>
+      <div id="mapHint">Удерживайте <kbd>Ctrl</kbd> и щёлкайте по темам для выбора нескольких</div>
+      <div class="map-zoom row"><button data-cmd="zoomOut" data-i="minus" title="Отдалить"></button><button data-cmd="center" id="scaleLabel" title="По центру">100%</button><button data-cmd="zoomIn" data-i="plus" title="Приблизить"></button><i></i><button data-cmd="fit" data-i="fit" title="Вписать карту"></button></div>
+    </div>
+  </div>
+  <div id="plan" hidden>
+    <div class="row plan-head"><h2>В календарь</h2><button id="closePlan" class="icon push" data-i="x" title="Закрыть панель"></button></div>
+    <div class="row batch"><span>Для всех</span><button id="allToday">Сегодня</button><button id="allTomorrow">Завтра</button><button id="inOrder" title="Назначить время подряд от первой задачи">Подряд</button></div>
+    <div id="planRows"></div>
+    <div class="plan-foot"><span id="planStatus" role="status"></span><button class="primary" id="createPlanned"></button></div>
+  </div>
+</div>
+<div id="mapMenu" hidden>
+  <button data-act="rename" data-i="edit">Переименовать</button>
+  <button data-act="pin" data-i="pin"><span>Закрепить</span></button>
+  <button data-act="copy" data-i="copy">Создать копию</button>
+  <button data-act="download" data-i="down">Скачать .mymind</button>
+  <button data-act="remove" class="danger" data-i="trash">Удалить карту</button>
+</div>
+<dialog id="mapTitleDlg"><form id="mapTitleForm"><div class="row"><h2>Новая карта</h2><button type="button" class="icon push" data-close data-i="x" title="Закрыть"></button></div>
+  <label>Название<input maxlength="120" id="mapTitle" required autocomplete="off" autofocus></label>
+  <button class="primary" id="mapTitleConfirm">Создать</button>
+</form></dialog>
+<dialog id="topicNoteDlg"><form id="topicNoteForm"><div class="row"><h2>Заметка к теме</h2><button type="button" class="icon push" data-close data-i="x" title="Закрыть"></button></div>
+  <textarea id="noteText" rows="6" placeholder="Детали задачи" aria-label="Заметка к теме" autofocus></textarea><button class="primary">Сохранить</button>
+</form></dialog>
+<dialog id="removeMap">
+  <div class="row"><h2>Удалить карту?</h2><button class="icon push" data-close data-i="x" title="Закрыть"></button></div>
+  <p id="deleteCaption"></p><div id="pendingTasks"></div><p id="deleteNote"></p>
+  <div class="removeActions"><button id="keepTasks">Удалить только карту</button><button id="removeTasks" class="danger">Удалить карту и незавершённые задачи</button><button data-close autofocus>Отмена</button></div>
+</dialog>

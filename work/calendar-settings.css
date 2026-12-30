@@ -1,0 +1,100 @@
+#gcEditor{width:min(650px,96vw);padding:0;overscroll-behavior:contain}
+#gcForm{max-height:93vh;gap:0;--pad:24px}
+#gcForm .gcHeader{padding:18px var(--pad) 16px;gap:12px;border-bottom:1px solid var(--line)}
+.gcHeader div{min-width:0}
+#gcDot,#gcPicker i{flex:none;height:16px;width:16px;border-radius:5px;background:var(--gcCurrent);box-shadow:inset 0 0 0 1px #0001}
+#gcKind{font-size:12px;color:var(--muted)}
+#gcTitle{font-weight:600;letter-spacing:-.3px;margin-top:1px}
+#gcClose{margin-right:-6px}
+#gcBody{overflow:auto;scrollbar-width:thin;padding:18px var(--pad);overscroll-behavior:contain}
+#gcGrant{border-radius:10px;background:#eff8f6;padding:11px 13px;margin-bottom:16px;gap:16px}
+#gcForm p{margin:0;line-height:1.45;overflow-wrap:anywhere}
+#gcGrant p{color:#42635f}
+#gcManage,#gcReload{color:var(--accent);font-size:13px;border:1px solid #c9e6df;background:white}
+#gcManage:hover,#gcReload:hover{background:var(--tint)}
+#gcColumns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px}
+#gcForm fieldset{margin:0;padding:0;border:0;min-width:0;display:grid;align-content:start;gap:12px;position:relative}
+#gcPersonal::before{content:'';position:absolute;left:-18px;height:100%;border-left:1px solid var(--line)}
+#gcForm legend,.gcLink label,#gcReminders summary{padding:0;color:#253e42;font-size:14px;font-weight:600}
+#gcForm legend{margin-bottom:13px}
+#gcForm :is(input,textarea):disabled{background:#f6f9f8;color:#57676b}
+#gcForm input:disabled{cursor:default}
+#gcForm textarea{min-height:56px;max-height:135px;color:#172d32}
+#gcForm #gcAliasHint{margin-top:-6px;font-size:12px}
+#gcPicker{position:relative;border:1px solid #d7e1df;padding:7px 9px;border-radius:8px;font-size:13px;font-family:Consolas,monospace;color:#304648}
+#gcPicker:focus-within{outline:2px solid var(--accent);outline-offset:1px}
+#gcPicker svg{height:15px;width:15px}
+#gcPicker #gcColor{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+#gcPalette{display:grid;grid-template-columns:repeat(10,1fr);justify-items:center;gap:5px;margin:2px 0 7px}
+#gcPalette button{width:20px;height:20px;min-height:0;padding:0;border-radius:50%;background:var(--gc);box-shadow:inset 0 0 0 1px #0001}
+#gcPalette button[aria-pressed=true]{box-shadow:0 0 0 2px white,0 0 0 3.5px var(--gc)}
+#gcPalette button[aria-pressed=true]::after{content:'';width:5px;height:9px;border:solid white;border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg)}
+#gcPalette button:enabled:hover{filter:brightness(.93)}
+#gcPalette button:focus-visible{outline-offset:4px;outline-color:#42585b}
+#gcSelected,#gcHidden{flex:none}
+#gcForm #gcLocked{font-size:12px;padding:8px 10px;background:#f3f6f6;border-radius:8px}
+#gcReminders{border-block:1px solid var(--line);margin:18px 0 13px}
+#gcReminders[open]{padding-bottom:10px}
+#gcReminders summary{list-style:none;padding:14px 0;cursor:pointer;display:flex;align-items:center;gap:9px}
+#gcReminders summary::after{content:'';width:7px;height:7px;border:solid var(--muted);border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:-4px 8px 0 auto}
+#gcReminders[open] summary::after{transform:rotate(225deg);margin-top:5px}
+#gcReminders summary:hover{color:var(--accent)}
+#gcCount{font-size:12px;font-weight:500;line-height:20px;background:#edf3f2;color:#566b70;border-radius:6px;padding:0 7px}
+#gcForm #gcAlerts{gap:4px}
+.gcAlert{margin-top:9px}
+.gcAlert select:first-child{flex:1}
+.gcAlert input,.gcAlert select:last-of-type{width:92px}
+#gcAddReminder{justify-self:start;color:var(--accent);font-size:13px;padding:0 7px;margin-left:-7px}
+#gcLocal{width:calc(50% - 18px);max-width:100%}
+#gcForm #gcHint{margin-top:7px}
+#gcNotice{margin:0 var(--pad) 10px;padding:9px 12px;border-radius:8px;background:var(--hover);justify-content:space-between}
+#gcNotice.gcFailed{background:#fff2f1}
+#gcNotice.gcFailed p{color:#a52a35}
+#gcForm .actions{padding:14px var(--pad);gap:7px}
+#gcHide,#gcDelete,#gcUnsubscribe{font-size:13px;padding-inline:8px}
+#gcHide{margin-left:-8px;color:#42585b}
+#gcDelete svg{width:16px;height:16px}
+#gcCancel{border:1px solid #d7e1df;color:#42585b;min-height:37px}
+#gcConfirm{width:min(440px,94vw);padding:22px 24px;overflow-wrap:anywhere}
+#gcConfirm::backdrop{background:#17343240}
+#gcWarning{font-size:14px;color:#42585b}
+#gcCheckLine{margin-bottom:16px;gap:8px}
+#gcExpected{color:#1b353b}
+#gcProceed.gcRed{background:#bf3840}
+#gcProceed.gcRed:enabled:hover{background:#ac2930}
+@media(max-width:620px){
+ #gcForm{--pad:16px}
+ #gcColumns{grid-template-columns:minmax(0,1fr);gap:18px}
+ #gcPersonal::before{display:none}
+ #gcForm #gcPersonal{padding-top:0}
+ #gcForm .actions,#gcGrant,#gcNotice{flex-wrap:wrap}
+ #gcGrant{gap:8px}
+ #gcForm .actions{padding-block:10px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+ #gcCancel{margin:0}
+ #gcHide,#gcDelete,#gcUnsubscribe{margin:0;padding:0;font-size:12px;gap:4px;white-space:normal}
+ #gcHide:has(+#gcDelete[hidden]+#gcUnsubscribe[hidden]){grid-column:span 2}
+ .gcLink{flex-direction:column;align-items:stretch}
+ #gcLocal{width:100%}
+ .gcAlert{display:grid;grid-template-columns:minmax(0,1fr) 64px 32px}
+ .gcAlert select:first-child{grid-column:span 3}
+ .gcAlert input,.gcAlert select:last-of-type{width:100%}
+}
+@media(max-width:350px){
+ #gcPalette{grid-template-columns:repeat(5,1fr);gap:12px}
+ #gcConfirm .actions{flex-wrap:wrap;justify-content:flex-end}
+}
+@media(max-height:570px){
+ #gcForm .gcHeader,#gcForm .actions{padding-block:8px}
+ #gcBody{padding-block:12px}
+}
+#google .newCalendarRow{margin:11px 0 6px}
+#google .newCalendarRow h3{margin:0}
+#gcAdd,#cats [data-new-calendar]{color:var(--accent);gap:4px;padding-inline:5px;font-weight:600;flex:none}
+#gcNew{width:min(440px,95vw)}
+#gcNew p{margin:0;color:var(--muted);font-size:13px;line-height:1.5}
+#gcNew p.error{color:#a52a35}
+#gcNew .actions{margin-top:0;flex-wrap:wrap}
+#gcNew textarea{resize:vertical}
+#cats .category:hover small{display:block}
+#cats .category .more{flex:0 0 26px;opacity:.72;color:var(--muted)}
+#cats .category:hover .more{opacity:1;color:var(--accent)}

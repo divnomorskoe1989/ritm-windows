@@ -1,0 +1,73 @@
+.focusing #side,.focusing>main,.focusing #shade{display:none!important}
+#focusBoard{flex:1;display:grid;grid-template-columns:minmax(0,1fr) clamp(315px,36vw,610px);min-width:0;height:100%;background:#fff}
+.fcMain,.fcRight{min-width:0;min-height:0;display:flex;flex-direction:column}
+.fcRight{border-left:1px solid var(--line)}
+.fcTop{padding:0 26px;height:68px;flex:none}
+.fcTop h1{font-size:22px;letter-spacing:-.7px}
+.fcCenter{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;align-items:center;padding:0 18px 4vh;gap:clamp(18px,4.6vh,60px)}
+.fcCenter:before,.fcCenter:after{content:'';margin:auto 0}
+.fcCenter>*{flex-shrink:0}
+#fcChoose{max-width:92%;font-size:17px;font-weight:500;gap:10px;min-height:39px;border-radius:20px}
+#fcChoose i{flex:none;width:9px;height:9px;border-radius:50%;background:var(--fcColor,#aabbb8)}
+#fcChoose svg{color:var(--muted);width:16px}
+#fcDial{container-type:inline-size;position:relative;display:flex;flex-direction:column;width:min(92%,46vh,445px);aspect-ratio:1;border-radius:50%;padding:0;gap:0;cursor:pointer;color:var(--accent)}
+#fcDial>svg{position:absolute;inset:0;width:100%;height:100%}
+#fcDial:hover{background:#f8fbfa}
+#fcPhase{font-size:clamp(13px,4.7cqw,19px);font-weight:500;position:absolute;bottom:65%}
+#fcTime{line-height:1.2;font-size:21cqw;letter-spacing:-.055em;font-weight:450;color:#183335}
+#fcTime.wide{font-size:17cqw}
+#fcDots{display:flex;position:absolute;top:66%;gap:1.45cqw}
+#fcDots i{width:2.05cqw;aspect-ratio:1;border-radius:50%;background:#dce7e5}
+#fcDots i.filled{background:var(--accent)}
+.fcActions{display:flex;align-items:center;gap:18px}
+#fcSound{width:auto;padding:0 10px;font-size:13px}
+#fcSound:after{content:'Звуки'}
+#fsDialog .fsOptions button{transition:none}
+.pomo #run{font-size:13px;padding:0 6px}
+.fcActions button{height:46px;border-radius:24px}
+.fcActions .icon{width:44px}
+.fcActions .icon svg{width:21px;height:21px}
+#fcToggle{font-size:16px;width:176px}
+#fcQuick{gap:4px;justify-content:center;max-width:100%;flex-wrap:wrap;margin-top:-1.6vh}
+#fcQuick button{font-size:13px;font-weight:400;padding:0 10px;color:var(--muted);gap:6px}
+#fcQuick b{font-weight:600;color:#294746}
+#fcQuick [aria-pressed=true]{background:var(--tint);color:var(--accent)}
+#fcQuick [aria-pressed=true] b{color:inherit}
+.fcTabs{height:68px;display:flex;align-items:stretch;gap:24px;padding:0 24px;border-bottom:1px solid var(--line);flex:none}
+.fcTabs button{color:var(--muted);font-size:15px;position:relative;padding:0 2px;border-radius:0}
+.fcTabs button:hover{color:var(--accent);background:none}
+.fcTabs [aria-pressed=true]{color:var(--accent);font-weight:600}
+.fcTabs [aria-pressed=true]:after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:3px;background:var(--accent);border-radius:3px}
+#fcStats{display:flex;gap:7px;align-items:center;padding:18px 24px 0;color:var(--accent);font-size:13px;font-weight:500}
+#fcSpent{color:var(--muted);font-weight:400}
+#fcSpent:before{content:'·';margin-right:7px}
+#focusNotes,#focusDay{flex:1;min-height:0;min-width:0}
+#focusNotes{overflow:auto;scrollbar-width:thin}
+#focusDay .fdHeading strong{white-space:nowrap;letter-spacing:-.25px}
+#fcList{width:auto;max-width:43%;margin-left:auto;min-width:0;text-overflow:ellipsis}
+#fcList,#fcPickList{font-size:13px;padding:6px}
+#fcConfig{width:min(410px,94vw);padding:24px}
+#fcConfig label{display:grid;align-items:center;grid-template-columns:1fr 72px 48px;gap:8px;color:inherit;font-size:14px}
+#fcConfig label span{color:var(--muted);font-size:13px}
+#fcConfig input{font-size:16px;padding:7px 8px}
+#fcWarn{font-size:13px;color:#ac3334}
+#fcPicker{width:min(435px,96vw);padding:19px 16px 10px}
+#fcPicker h2{padding-left:6px}
+.fcQuery{margin:14px 4px}
+#fcSearch{min-width:0}
+#fcPickList{width:40%;height:36px}
+#fcOptions{max-height:min(53vh,455px);overflow:auto;scrollbar-width:thin}
+#fcOptions h3{margin:12px 10px 6px;font-size:12px;color:var(--muted);font-weight:600}
+#fcOptions button{display:flex;width:100%;padding:9px 10px;justify-content:flex-start;gap:10px;text-align:left;white-space:normal;overflow-wrap:anywhere}
+#fcOptions button i{border-radius:50%;width:9px;height:9px;flex:none;background:var(--fcColor)}
+#fcOptions button[aria-pressed=true]{color:var(--accent);background:var(--tint)}
+#fcOptions small{margin-left:auto;white-space:nowrap;color:var(--muted);font-weight:400}
+#fcNone{width:100%;margin-top:10px;color:var(--accent);border-top:1px solid var(--line);min-height:40px}
+@media(max-width:950px),(max-height:620px){
+.fcTop,.fcTabs{height:50px;padding:0 15px}.fcTop h1{font-size:19px}.fcCenter{gap:16px;padding:0 6px 12px}
+#fcQuick button{font-size:12px;padding:0 6px;gap:3px}#fcQuick{gap:0;margin-top:0}
+#fcChoose{font-size:15px}#fcToggle{width:166px;font-size:14px}.fcActions button{height:40px}
+#fcDial{width:min(85%,46vh,370px)}#focusDay .fdHeading strong{font-size:12px}
+}
+@media(min-width:681px) and (max-width:1000px){#fcList{padding:4px 2px;font-size:12px}#focusDay .fdJump{padding:0 6px}}
+@media(max-width:680px){#focusBoard{grid-template-columns:1fr;grid-template-rows:51% 49%}.fcRight{border:0;border-top:1px solid var(--line)}.fcTop{display:none}.fcCenter{gap:6px;padding:4px}.fcTabs{height:40px}#fcDial{width:min(25vh,220px)}}

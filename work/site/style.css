@@ -1,0 +1,101 @@
+*{box-sizing:border-box}
+:root{--ink:#123735;--body:#486260;--accent:#007665;--line:#dfebe7;font:16px/1.55 "Segoe UI",Arial,sans-serif;color:var(--ink)}
+body,h1,h2,h3,p,figure{margin:0}
+a{color:var(--accent);text-underline-offset:.2em}
+a:hover{color:#004a41}
+a:focus-visible{outline:3px solid #6fbfb3;outline-offset:4px}
+.wrap{width:min(1160px,91%);margin:auto}
+.top,.bottom,.brand,nav,.tools,.clock{display:flex;align-items:center}
+.top,.bottom{justify-content:space-between;gap:18px;padding:22px 0}
+.brand{font-size:24px;font-weight:700;letter-spacing:-1px;gap:10px}
+.brand,nav a{color:inherit;text-decoration:none}
+nav{gap:30px;font-size:14px;font-weight:500}
+nav a:hover{text-decoration:underline}
+.bottom{color:var(--body);font-size:14px;padding-block:30px}
+.hero,.columns{display:grid;grid-template-columns:39% 57%;gap:4%}
+.hero{align-items:center;padding:56px 0 84px}
+.eyebrow{font-size:14px;color:var(--accent);font-weight:600;letter-spacing:.02em}
+h1,h2,h3{line-height:1.12;letter-spacing:-.035em;text-wrap:balance}
+h1{font-size:clamp(48px,5.25vw,68px);letter-spacing:-.052em;line-height:1.03;margin:16px 0 22px}
+p,li{color:var(--body)}
+.lead{font-size:19px;max-width:390px}
+.action{display:inline-flex;align-items:center;gap:16px;background:var(--accent);border-radius:11px;padding:13px 18px;font-size:15px;font-weight:600;color:white;text-decoration:none;margin-top:27px}
+.action:hover{background:#005e50;color:white}
+.action span{font-size:21px;line-height:1}
+.notice{font-size:13px;margin-top:14px;max-width:340px}
+.scene{position:relative;background:linear-gradient(130deg,#d9f3e7,#b5e0dc);border-radius:28px;padding:7% 5% 10%;isolation:isolate;overflow:hidden}
+.scene:before{content:"";position:absolute;inset:-50% -23% 10% 27%;border:1px solid #ffffff8a;border-radius:50%;box-shadow:0 0 0 26px #ffffff18,0 0 0 54px #ffffff18,0 0 0 84px #ffffff18;z-index:-1}
+.window,.clock{background:white;border-radius:14px;box-shadow:0 12px 30px #14484221,0 2px 6px #1448420a;overflow:hidden}
+.window{--unit:46px;--gutter:46px;font-size:12px}
+.tools{height:56px;gap:13px;padding:0 16px}
+.tools b{font-size:18px;margin-right:auto}
+.tools span{border:1px solid var(--line);border-radius:6px;padding:3px 8px}
+.tools em{font-size:19px;font-style:normal}
+.tools strong,.current b{background:var(--accent);color:white;display:inline-grid;place-items:center}
+.tools strong{width:26px;height:26px;border-radius:7px;font-size:18px}
+.days,.week{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.days{margin-left:var(--gutter);text-align:center;padding:7px 0 11px;color:#516766}
+.days b{display:inline-grid;place-items:center;width:25px;height:25px;border-radius:50%;font-size:14px}
+.week{grid-template-columns:var(--gutter) repeat(5,minmax(0,1fr));background:repeating-linear-gradient(to bottom,var(--line) 0 1px,transparent 1px var(--unit))}
+.hours{background:white;text-align:center;color:#768684;font-size:10px}
+.hours span{display:block;height:var(--unit);transform:translateY(-8px)}
+.day{position:relative;border-left:1px solid var(--line)}
+.today{background:#169b7b08}
+.event{position:absolute;inset-inline:3px;top:calc(var(--at)*var(--unit) + 2px);height:calc(var(--len)*var(--unit) - 4px);border-left:3px solid;border-radius:5px;padding:5px;font-weight:600;overflow:hidden;font-size:clamp(10px,1vw,12px)}
+.event small{display:block;font-weight:400;margin-top:3px;white-space:nowrap}
+.mint{background:#ddf4ec;color:#107563}.blue{background:#e2eeff;color:#3265a5}.sand{background:#ffefd6;color:#9e611c}.violet{background:#f0e8ff;color:#7354ad}
+.now{position:absolute;inset:calc(3.25 * var(--unit)) 0 auto;height:2px;background:#eb6760}
+.now:before{content:"";display:block;width:8px;height:8px;border-radius:50%;background:inherit;transform:translate(-50%,-3px)}
+.clock{position:absolute;bottom:6%;right:10%;gap:14px;padding:13px 18px;font-size:12px;color:var(--body)}
+.clock i{width:44px;height:44px;border-radius:50%;background:radial-gradient(closest-side,white 78%,transparent 80%),conic-gradient(var(--accent) 74%,#e0f2eb 74%)}
+.clock b{display:block;font-size:23px;line-height:1.15;color:var(--ink)}
+.clock span{color:white;background:var(--accent);border-radius:50%;padding:5px 11px;font-size:14px;font-weight:bold}
+.features{border-top:1px solid var(--line);padding:48px 0 68px;display:grid;grid-template-columns:repeat(3,1fr);gap:6%}
+.features svg{width:30px;fill:none;stroke:var(--accent);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.features h2{margin:14px 0 10px;font-size:22px}
+.access{background:#eff8f5;padding:76px 0}
+.columns{grid-template-columns:38% 53%;gap:9%}
+.access h2{font-size:38px;margin:12px 0 18px}
+.access a{display:inline-block;margin-top:20px}
+.access h3{font-size:19px;letter-spacing:-.018em;line-height:1.35}
+.access p+h3{margin-top:24px}
+.access h3+p,.access p+p{margin-top:8px}
+.legal{max-width:770px;padding:40px 0 60px;overflow-wrap:anywhere}
+.legal h1{font-size:clamp(30px,5vw,46px)}
+.legal h2{font-size:24px;margin-top:32px}
+.legal p,.legal ul{margin:14px 0}
+.legal ul{padding-left:22px}
+.legal li{margin:7px 0}
+@media(max-width:980px){
+ .hero,.columns,.features{grid-template-columns:1fr;gap:36px}
+ .hero{padding:32px 0 50px}
+ .wrap{max-width:700px}
+ .lead,.notice{max-width:540px}
+ .event{font-size:12px}
+ .features article{padding-left:52px;position:relative}
+ .features svg{position:absolute;top:0;left:2px}
+ .features h2{margin-top:0}
+ .access,.features{padding-block:44px}
+}
+@media(max-width:630px){
+ nav a:first-child:not(:only-child),.wide{display:none}
+ .brand{font-size:21px;gap:7px}
+ .top{padding:16px 0;gap:6px}
+ .bottom{align-items:start;flex-direction:column;gap:8px}
+ nav{font-size:13px}
+ h1{font-size:clamp(39px,11vw,54px)}
+ .lead{font-size:17px}
+ .action{padding:12px 14px;font-size:14px;gap:9px}
+ .scene{padding:6% 3% 12%;border-radius:18px}
+ .days{grid-template-columns:repeat(3,1fr)}
+ .week{grid-template-columns:var(--gutter) repeat(3,minmax(0,1fr))}
+ .tools{padding:0 10px;gap:8px;height:44px}
+ .tools b{font-size:15px}
+ .tools em{display:none}
+ .window{--gutter:36px;--unit:39px}
+ .event{font-size:11px;padding:4px 3px}
+ .clock{bottom:4%;right:7%;padding:8px 11px;gap:10px}
+ .clock i{width:35px;height:35px}
+ .clock b{font-size:19px}
+ .access h2{font-size:32px}
+}

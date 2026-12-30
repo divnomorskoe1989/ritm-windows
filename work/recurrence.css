@@ -1,0 +1,24 @@
+#recurrenceBox,#repeatOptions{min-width:0;margin:0;padding:0;border:0}
+#recurrenceBox{container-type:inline-size}
+#recurrenceBox :is(input,select){min-width:0;font-size:13px;min-height:32px;padding:6px}
+#recurrenceBox .repeatHead,#recurrenceBox .repeatLine,#recurrenceBox .repeatEndLine{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+#recurrenceBox .repeatHead{justify-content:space-between}
+#repeatLabel{font-weight:600;color:#294642}
+#recurrenceBox #repeatFreq{width:auto;color:var(--accent);background:#eff8f5;border-color:#deede9;font-weight:600}
+#recurrenceBox #repeatOptions{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:8px}
+#recurrenceBox :is(.repeatLine,.repeatEndLine) label{min-width:78px}
+#recurrenceBox :is(#repeatInterval,#repeatCount){width:66px;text-align:center}
+#repeatUnit{font-size:13px;color:#42585b}
+#repeatDays{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+#repeatDays button{min-width:0;padding:0;background:#f3f6f6;font-weight:500;min-height:30px;font-size:13px;color:#42585b}
+#repeatDays button:hover{background:#d9ebe7}
+#repeatDays button[aria-pressed=true]{color:white;background:var(--accent)}
+#recurrenceBox #repeatEnd{flex:1 0 116px;width:auto}
+#recurrenceBox #repeatUntil{flex:1 0 125px;width:auto}
+#repeatHint,#repeatWarning{display:block;font-size:12px;line-height:1.45;overflow-wrap:anywhere;margin-top:6px;color:var(--muted)}
+#repeatWarning{color:#ae3a39}
+@container (max-width:333px){
+ #recurrenceBox .repeatEndLine label{flex-basis:100%}
+ #recurrenceBox #repeatUntil{flex-basis:118px}
+ #repeatDays{gap:2px}
+}

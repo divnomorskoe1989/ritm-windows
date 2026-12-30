@@ -1,0 +1,61 @@
+#taskNav,.taskMode:not(.compact) #side>:is(.month,#filters,.pomo){display:none}
+.taskMode:not(.compact) #taskNav{display:block}
+.taskMode:not(.compact) #side{padding:0 10px 24px;background:#fff}
+.taskMode:not(.compact) .brand{padding:0 10px;height:58px;font-size:19px}
+#taskNav hr{border:0;border-top:1px solid var(--line);margin:13px 10px 8px}
+.taskGroup{margin:10px 0 2px;padding:0 5px 0 12px;color:#758488;font-size:12px;font-weight:600}
+.taskGroup button{width:26px;min-height:26px;color:inherit}
+.taskGroup svg{width:16px}
+.taskEntry{position:relative;gap:0}
+.taskEntry button[data-view]{justify-content:flex-start;font-weight:400;gap:10px;width:100%;padding:0 12px;min-height:36px}
+.taskEntry button[aria-current=true]{background:var(--tint);color:var(--accent);font-weight:600}
+.taskEntry svg{width:17px}
+.taskEntry .cut{margin-right:auto}
+.taskEntry i{width:7px;height:7px;border-radius:50%;flex:none}
+.taskEntry small{color:var(--muted);font-size:12px;min-width:12px;text-align:right}
+.taskEntry .taskMore{position:absolute;right:4px;width:28px;min-height:28px;display:none}
+.taskEntry:is(:hover,:focus-within) .taskMore{display:flex}
+.taskEntry:is(:hover,:focus-within):has(.taskMore) small{visibility:hidden}
+.taskMode header h1{overflow:hidden;text-overflow:ellipsis}
+.taskMode #add{margin-left:2px}
+#listSearch{padding:0 9px;border-radius:8px;gap:6px;max-width:230px;min-width:100px;width:32%;background:#f5f7f7;color:var(--muted)}
+#listSearch:focus-within{box-shadow:0 0 0 1px var(--accent)}
+#listSearch input{outline:none;border:none;background:none;padding:7px 0;color:#142d32}
+#quickTask{background:#f5f8f8;justify-content:flex-start;margin:0 23px 4px;min-height:40px;color:var(--muted);font-weight:400}
+#quickTask:hover{background:var(--hover);color:var(--accent)}
+#quickTask svg{color:var(--accent)}
+#agenda{padding:0 23px 20px;scrollbar-width:thin}
+#agenda h3{margin:20px 0 5px;color:#344448;font-size:14px;font-weight:600}
+#agenda h3:first-child{margin-top:14px}
+#agenda h3::first-letter{text-transform:uppercase}
+#agenda .item{border-left:3px solid var(--label);padding:6px 10px 6px 14px;min-height:43px;gap:10px}
+#agenda .item .btitle{flex:1;overflow-wrap:anywhere;line-height:1.45}
+#agenda .item .check{box-shadow:inset 0 0 0 1.4px #aab9b8;border:none;border-radius:5px}
+#agenda .item .check:hover{box-shadow:inset 0 0 0 1.5px var(--accent)}
+#agenda .item.done .check{box-shadow:none;background:var(--accent);color:white}
+#agenda .inList{max-width:18%;text-align:right;color:#718184}
+#agenda .atTime{min-width:86px;text-align:right}
+#agenda .past{color:#c4413b}
+#agenda .discarded{cursor:default}
+.restoreTask{font-size:13px;color:var(--accent);padding:0 8px}
+.emptyTasks{display:grid;justify-items:center;gap:12px;margin:15vh auto;color:var(--muted)}
+.emptyTasks svg{width:35px;height:35px;color:#9db6b2;stroke-width:1.3}
+.taskLabels,#tagChoices,#tagSelected{display:flex;flex-wrap:wrap;gap:5px}
+.taskLabels{max-width:30%;justify-content:flex-end}
+.taskTag,#tagBox button{font-size:12px;background:#f0f4f4;color:#536972;border-radius:6px;padding:3px 7px;max-width:100%}
+#tagBox{min-width:0}
+#tagBox input{font-size:13px;min-width:0}
+#tagChoices,#tagSelected{overflow:auto;scrollbar-width:thin;max-height:87px;scrollbar-color:#dbe5e3 transparent}
+#tagChoices:not(:empty),#tagSelected:not(:empty){margin-top:7px}
+#tagChoices:not(:empty){padding:1px}
+#tagSelected:not(:empty)+#tagChoices:not(:empty){padding-top:7px;border-top:1px solid var(--line);max-height:94px}
+#tagBox button{min-height:25px;gap:4px;flex-shrink:0;text-align:left}
+#tagBox button:focus-visible{outline-offset:-2px}
+#tagBox button svg{width:13px;height:13px}
+#tagChoices button:is(:hover,:focus-visible),#tagSelected button{background:var(--tint);color:var(--accent)}
+#tagSelected button:hover{background:#d0ede6}
+#tagChoices [data-create-tag]{background:transparent;color:var(--accent)}
+#tagChoices [data-create-tag]:hover{background:var(--hover)}
+@media(max-width:1150px){#agenda .discarded .taskLabels,#agenda .discarded .inList{display:none}}
+@media(max-width:710px){.taskMode #expand.narrow{display:flex!important}.taskMode #tiny{display:none!important}.taskMode h1{max-width:40%;font-size:16px}#quickTask{margin:0 8px}#agenda{padding:0 8px}#agenda .item{flex-wrap:wrap;gap:6px;padding-left:9px}#agenda .item .btitle{min-width:60%}#agenda .taskLabels{max-width:70%}#agenda .atTime{margin-left:auto}#agenda .inList{display:none}}
+@media(max-height:820px){.taskEntry button[data-view]{min-height:32px}.taskGroup{margin-top:5px}}
